@@ -1,0 +1,679 @@
+/* ===== GOOGLE FONT ===== */
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap");
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Nunito Sans", sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* ===== NAVBAR BASE ===== */
+.navbar {
+  background-color: #000000;
+  color: #b4b4b4;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 800;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.4rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== LOGO ===== */
+.nav-logo img {
+  width: 160px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ===== MENU ===== */
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  gap: 1.8rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 600;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+}
+
+/* Hover */
+.nav-menu a:hover {
+  /* background-color: #000000; */
+  color: #ffffff;
+  color: 0 8px 12px rgb(255, 255, 255);
+  /* padding: 0.4rem 1rem;
+  border-radius: 4px; */
+}
+
+/* ===== ICONS ===== */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-icon {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease, opacity 0.3s ease;
+}
+
+.nav-icon:hover {
+  transform: scale(1.1);
+  opacity: 0.8;
+  color: #ffffff;
+}
+
+/* ===== HAMBURGER ===== */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger {
+  width: 22px;
+  height: 2px;
+  background-color: #000;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  background-color: #000;
+  transition: all 0.3s ease;
+}
+
+.hamburger::before {
+  top: -6px;
+}
+
+.hamburger::after {
+  top: 6px;
+}
+
+/* Animate “X” */
+.nav-toggle.active .hamburger {
+  background-color: transparent;
+}
+.nav-toggle.active .hamburger::before {
+  transform: rotate(45deg);
+  top: 0;
+}
+.nav-toggle.active .hamburger::after {
+  transform: rotate(-45deg);
+  top: 0;
+}
+
+/* ===== MOBILE (Responsive) ===== */
+@media (max-width: 900px) {
+  .nav-menu {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: #000000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0;
+    border-top: 1px solid #222;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  /* Switch navbar color in mobile */
+  .navbar.menu-open {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  /* White icons & text */
+  .navbar.menu-open .nav-icon {
+    color: #ffffff;
+  }
+
+  .navbar.menu-open .nav-menu a {
+    color: #ffffff;
+  }
+
+  /* Hamburger color white in mobile */
+  .hamburger,
+  .hamburger::before,
+  .hamburger::after {
+    background-color: #ffffff;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+}
+
+/* Dropdown container */
+.nav-menu .dropdown {
+  position: relative;
+}
+
+/* Dropdown items */
+.nav-menu .dropdown-menu {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  background: #e0e0e0; /* light gray for neumorphism */
+  border-radius: 15px;
+  box-shadow: 6px 6px 10px #bebebe, -6px -6px 10px #ffffff; /* neumorphism shadow */
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.3);
+border-radius: 16px;
+box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+backdrop-filter: blur(1.3px);
+-webkit-backdrop-filter: blur(1.3px);
+}
+
+/* Dropdown links */
+.nav-menu .dropdown-menu a {
+  text-decoration: none;
+  text-align: left;
+  color: #000;
+  padding: 0.10rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 0.10rem;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect for dropdown items */
+.nav-menu .dropdown-menu a:hover {
+  color: #ffffff;
+  /* box-shadow: inset 3px 3px 5px #bebebe, inset -3px -3px 5px #ffffff; */
+}
+
+/* Sneakers button */
+.sneakers-btn {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.sneakers-btn:hover {
+  background-color: #ffffff;
+  color: #000;
+}
+
+/* Sneakers image box */
+.sneakers-box {
+  display: flex;
+  gap: 10px;
+  margin-top: 0.8rem;
+}
+
+.sneakers-box img {
+  width: 60px;
+  height: 100px;
+  border-radius: 12px;
+  object-fit: cover;
+  transition: all 0.3s ease;
+}
+
+.sneakers-box img:hover {
+  transform: scale(1.1);
+}
+
+
+.hero-banner {
+  position: relative;
+  margin-top: 80px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* background: rgba(0, 0, 0, 0.4); dark overlay for contrast */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+
+.hero-content {
+  max-width: 700px;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.hero-btn {
+  display: inline-block;
+  background: #ff6b00;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 4px;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.hero-btn:hover {
+  background: #e25b00;
+}
+
+.hero-banner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin-top: 80px;
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.react-multi-carousel-item--active .fade-slide {
+  opacity: 1;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-container {
+  width: 100%;
+  height: 100vh;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* background: rgba(0, 0, 0, 0.4); */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+.hero-btn {
+  display: inline-block;
+  background: #fff;
+  color: #000;
+  padding: 10px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+/* 🪩 Auth Popup Overlay */
+.auth-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 🌟 Neumorphism Auth Card */
+.auth-card {
+  position: relative;
+  background: #e7eaed;
+  border-radius: 25px;
+  width: 440px; /* increased size */
+  padding: 50px;
+  box-shadow: 10px 10px 20px #c4c5c7, -10px -10px 20px #ffffff;
+  text-align: center;
+  animation: popupZoom 0.4s ease-in-out;
+}
+
+.auth-card h2 {
+  margin-bottom: 10px;
+  color: #222;
+  font-size: 1.8rem; /* larger font */
+  font-weight: 700;
+}
+
+.auth-card p {
+  color: #555;
+  font-size: 1.05rem; /* increased font */
+  margin-bottom: 25px;
+}
+
+/* Close Button (X) */
+.close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  color: #333;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.close-btn:hover {
+  color: black;
+  transform: rotate(90deg);
+  border-color: #000;
+}
+
+/* Inputs */
+.auth-form input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 14px;
+  background: #f1f3f6;
+  box-shadow: inset 3px 3px 7px #c2c4c6, inset -3px -3px 7px #ffffff;
+  outline: none;
+  font-size: 1rem;
+}
+
+/* ⚫ Black Button (Hover White) */
+.auth-form button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: black;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+.auth-form button:hover {
+  background: white;
+  color: black;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.25);
+}
+
+/* Toggle Text */
+.auth-toggle p {
+  font-size: 1rem;
+  color: #333;
+  margin-top: 12px;
+}
+.auth-toggle span {
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-toggle span:hover {
+  text-decoration: underline;
+}
+
+/* ✨ Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popupZoom {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ============================= */
+/* 🔍 SEARCH BAR STYLING */
+/* ============================= */
+.search-bar-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 64px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: rgba(20, 20, 20, 0.9);
+  backdrop-filter: blur(10px);
+  padding-left: 1.5rem;
+  animation: slideInLeft 0.4s ease;
+  z-index: 1000;
+}
+
+.search-bar-input {
+  width: 60%;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  background: #f1f1f1;
+  color: #000;
+  box-shadow: inset 3px 3px 6px #c5c5c5, inset -3px -3px 6px #ffffff;
+}
+
+.search-close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.8rem;
+  margin-left: 15px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.search-close:hover {
+  transform: rotate(90deg);
+}
+
+/* ============================= */
+/* 🛒 CART SIDEBAR */
+/* ============================= */
+.cart-sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  z-index: 999;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+.cart-sidebar {
+  width: 340px;
+  background: #e7eaed;
+  box-shadow: -6px 0 15px rgba(0, 0, 0, 0.3);
+  border-radius: 20px 0 0 20px;
+  padding: 40px 25px;
+  animation: slideInRight 0.4s ease;
+  position: relative;
+}
+
+.cart-sidebar h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: #111;
+}
+
+.empty-cart {
+  font-size: 1.1rem;
+  color: #444;
+  text-align: center;
+  margin-top: 50px;
+}
+
+/* ============================= */
+/* 🔢 ICON SIZE + BADGES */
+/* ============================= */
+.nav-icon {
+  font-size: 1.7rem; /* increased */
+}
+
+.nav-icon-wrapper {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  color: rgb(255, 255, 255);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 4px 6px;
+
+}
+
+/* ============================= */
+/* ✨ Animations */
+/* ============================= */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Search Sidebar */
+.search-sidebar {
+  position: fixed;
+  top: 0;
+  left: -400px; /* hidden initially */
+  width: 350px;
+  height: 100vh;
+  background: #e7eaed;
+  border-radius: 0 25px 25px 0;
+  box-shadow: 10px 10px 20px #c4c5c7, -10px -10px 20px #ffffff; /* neumorphism */
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  transition: left 0.4s ease;
+  z-index: 1000;
+}
+
+.search-sidebar.open {
+  left: 0; /* slide in */
+}
+
+.search-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.search-header h2 {
+  font-size: 1.5rem;
+  color: #222;
+}
+
+.search-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-input {
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: #e7eaed;
+  box-shadow: inset 5px 5px 10px #c4c5c7, inset -5px -5px 10px #ffffff; /* inner neumorphism */
+  font-size: 1rem;
+  outline: none;
+}
+
+
